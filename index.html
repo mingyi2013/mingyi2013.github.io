@@ -10,6 +10,7 @@
   <meta property="og:description" content="Research, publications, and projects by Mingyi Yang.">
   <meta property="og:url" content="https://mingyi2013.github.io/">
   <title>Mingyi Yang | Research</title>
+
   <style>
     :root {
       color-scheme: light;
@@ -20,38 +21,65 @@
       --line: #dce5e2;
       --card: #fff;
     }
+
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
       font: 16px/1.65 "Segoe UI", system-ui, -apple-system, sans-serif;
     }
+
     a { color: var(--accent); }
+
     .wrap {
       width: min(100% - 2rem, 940px);
       margin-inline: auto;
     }
+
     header {
       padding: 1.1rem 0;
       border-bottom: 1px solid var(--line);
     }
+
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
     }
+
     .brand {
       color: var(--ink);
       font-weight: 700;
       text-decoration: none;
     }
-    nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
-    nav a { color: var(--muted); font-size: .94rem; text-decoration: none; }
-    nav a:hover, nav a:focus-visible { color: var(--accent); text-decoration: underline; }
-    .hero { padding: clamp(4rem, 10vw, 7rem) 0 4rem; }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: .94rem;
+      text-decoration: none;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding: clamp(4rem, 10vw, 7rem) 0 4rem;
+    }
+
     .eyebrow {
       margin: 0 0 .7rem;
       color: var(--accent);
@@ -60,6 +88,7 @@
       letter-spacing: .14em;
       text-transform: uppercase;
     }
+
     h1 {
       max-width: 760px;
       margin: 0;
@@ -69,13 +98,30 @@
       letter-spacing: -.045em;
       line-height: 1.05;
     }
+
+    .affiliation {
+      max-width: 680px;
+      margin: 1.2rem 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .affiliation strong {
+      color: var(--ink);
+    }
+
     .lead {
       max-width: 680px;
       margin: 1.5rem 0 0;
       color: var(--muted);
       font-size: clamp(1.05rem, 2vw, 1.25rem);
     }
-    section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+
+    section {
+      padding: 3.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
     h2 {
       margin: 0 0 1.5rem;
       font-family: Georgia, "Times New Roman", serif;
@@ -83,22 +129,46 @@
       font-weight: 500;
       letter-spacing: -.025em;
     }
+
     .research-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
     }
-    .research-card, .publication {
+
+    .research-card,
+    .publication {
       padding: 1.25rem;
       border: 1px solid var(--line);
       border-radius: 10px;
       background: var(--card);
     }
-    .research-card h3, .publication h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
-    .research-card p, .publication p { margin: 0; color: var(--muted); }
-    .publication-list { display: grid; gap: 1rem; }
-    .publication .authors { margin-bottom: .35rem; }
-    .publication .venue { font-size: .94rem; }
+
+    .research-card h3,
+    .publication h3 {
+      margin: 0 0 .4rem;
+      font-size: 1.05rem;
+    }
+
+    .research-card p,
+    .publication p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .publication-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .publication .authors {
+      margin-bottom: .35rem;
+    }
+
+    .publication .venue {
+      font-size: .94rem;
+    }
+
     .tag {
       display: inline-block;
       margin-top: .8rem;
@@ -109,18 +179,36 @@
       color: var(--accent);
       font-size: .82rem;
     }
-    .contact { color: var(--muted); }
-    footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
+
+    .contact {
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
     @media (max-width: 560px) {
-      .nav { align-items: flex-start; flex-direction: column; gap: .65rem; }
-      nav { gap: .9rem; }
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .65rem;
+      }
+
+      nav {
+        gap: .9rem;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#">Mingyi Yang</a>
+
       <nav aria-label="Main navigation">
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
@@ -128,53 +216,74 @@
       </nav>
     </div>
   </header>
+
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Researcher · Biomedical Data Science</p>
+      <p class="eyebrow">Researcher, PhD</p>
+
       <h1 id="page-title">Hello, I’m Mingyi Yang, welcome to my website.</h1>
+
+      <p class="affiliation">
+        <strong>Oslo University Hospital, Norway</strong><br>
+        Department of Microbiology and Department of Medical Biochemistry
+      </p>
+
       <p class="lead">
-        I work at the intersection of statistics, machine learning, LLM and AI agents in biomedicine. My research focuses on omics data analyisis and intergarion, 
-        such as RNA-seq, CHIP-seq, genome-methylation, proteomics for disease mechanism discovery and drug target identification, as well as cfDNA in cancer prediction.
+        I work at the intersection of statistics, machine learning, LLM and AI agents in biomedicine.
+        My research focuses on omics data analysis and integration, such as RNA-seq, ChIP-seq,
+        genome methylation, and proteomics for disease mechanism discovery and drug target
+        identification, as well as cfDNA in cancer prediction.
       </p>
     </section>
+
     <section id="research" aria-labelledby="research-title">
       <h2 id="research-title">Research areas</h2>
+
       <div class="research-grid">
         <article class="research-card">
           <h3>Biomedical machine learning</h3>
           <p>Building and evaluating machine-learning approaches for biomedical data.</p>
         </article>
+
         <article class="research-card">
           <h3>Applied statistics</h3>
           <p>Statistical methods for reliable analysis and interpretation of research data.</p>
         </article>
+
         <article class="research-card">
           <h3>Scientific computing</h3>
           <p>Reproducible Python workflows for data analysis and research.</p>
         </article>
       </div>
     </section>
+
     <section id="publications" aria-labelledby="publications-title">
       <h2 id="publications-title">Publications</h2>
+
       <div id="publication-list" class="publication-list" aria-live="polite">
         <p class="contact">Loading publications…</p>
       </div>
     </section>
+
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
+
       <p class="contact">
         For research questions or collaboration, email
         <a href="mailto:mingyiy@medisin.uio.no">mingyiy@medisin.uio.no</a>.
       </p>
     </section>
   </main>
+
   <footer>
     <div class="wrap">© <span id="year">2026</span> Mingyi Yang</div>
   </footer>
+
   <script>
     (async function renderPublications() {
       const container = document.getElementById("publication-list");
       const yearEl = document.getElementById("year");
+
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
@@ -183,6 +292,7 @@
 
       const isSafeUrl = (rawUrl) => {
         if (!rawUrl) return false;
+
         try {
           const parsed = new URL(rawUrl, window.location.origin);
           return parsed.protocol === "https:" || parsed.protocol === "http:";
@@ -192,18 +302,25 @@
       };
 
       try {
-        const response = await fetch("./publications.json", { cache: "no-store" });
+        const response = await fetch("./publications.json", {
+          cache: "no-store"
+        });
+
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
         }
 
         const items = await response.json();
+
         if (!Array.isArray(items) || items.length === 0) {
-          container.innerHTML = '<p class="contact">No publications listed yet.</p>';
+          container.innerHTML =
+            '<p class="contact">No publications listed yet.</p>';
           return;
         }
 
-        const sorted = [...items].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+        const sorted = [...items].sort(
+          (a, b) => (Number(b.year) || 0) - (Number(a.year) || 0)
+        );
 
         container.replaceChildren();
 
@@ -212,6 +329,7 @@
           article.className = "publication";
 
           const h3 = document.createElement("h3");
+
           const linkUrl = isSafeUrl(pub.url)
             ? pub.url
             : pub.doi
@@ -228,6 +346,7 @@
           } else {
             h3.textContent = pub.title || "Untitled";
           }
+
           article.appendChild(h3);
 
           if (pub.authors) {
@@ -238,24 +357,33 @@
           }
 
           const venueParts = [pub.venue, pub.year].filter(Boolean);
+
           if (venueParts.length > 0 || pub.doi) {
             const venueP = document.createElement("p");
             venueP.className = "venue";
+
             if (venueParts.length > 0) {
-              venueP.appendChild(document.createTextNode(venueParts.join(" · ")));
+              venueP.appendChild(
+                document.createTextNode(venueParts.join(" · "))
+              );
             }
+
             if (pub.doi) {
               if (venueParts.length > 0) {
                 venueP.appendChild(document.createTextNode(" · "));
               }
+
               venueP.appendChild(document.createTextNode("DOI: "));
+
               const doiLink = document.createElement("a");
               doiLink.href = `https://doi.org/${encodeURIComponent(pub.doi)}`;
               doiLink.target = "_blank";
               doiLink.rel = "noopener noreferrer";
               doiLink.textContent = pub.doi;
+
               venueP.appendChild(doiLink);
             }
+
             article.appendChild(venueP);
           }
 
@@ -273,6 +401,7 @@
       } catch (err) {
         container.innerHTML =
           '<p class="contact">Unable to load publications right now. View my work via <a href="mailto:mingyiy@medisin.uio.no">email</a>.</p>';
+
         console.error("Failed to load publications.json:", err);
       }
     })();
