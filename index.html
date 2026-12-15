@@ -97,6 +97,7 @@
     .tag {
       display: inline-block;
       margin-top: .8rem;
+      margin-right: .4rem;
       padding: .18rem .55rem;
       border-radius: 999px;
       background: #e8f2ef;
@@ -127,9 +128,8 @@
       <p class="eyebrow">Researcher · Biomedical Data Science</p>
       <h1 id="page-title">Hello, I’m Mingyi Yang, welcome to my website.</h1>
       <p class="lead">
-        I work at the intersection of statistics, machine learning, and
-        biomedicine. My research focuses on developing and applying data-driven
-        methods to answer meaningful questions in health and biology.
+        I work at the intersection of statistics, machine learning, LLM and AI agents in biomedicine. My research focuses on omics data analyisis and intergarion, 
+        such as RNA-seq, CHIP-seq, genome-methylation, proteomics for disease mechanism discovery and drug target identification, as well as cfDNA in cancer prediction.
       </p>
     </section>
     <section id="research" aria-labelledby="research-title">
@@ -150,21 +150,9 @@
       </div>
     </section>
     <section id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">Selected publications</h2>
-      <div class="publication-list">
-        <article class="publication">
-          <h3>[Add publication title]</h3>
-          <p class="authors">Mingyi Yang, Co-author Name, and Co-author Name</p>
-          <p class="venue">[Journal or conference] · [Year]</p>
-          <span class="tag">[Research topic]</span>
-          <!-- Add a link to the paper, DOI, or preprint here when available. -->
-        </article>
-        <article class="publication">
-          <h3>[Add another publication title]</h3>
-          <p class="authors">Mingyi Yang and Co-author Name</p>
-          <p class="venue">[Journal or conference] · [Year]</p>
-          <span class="tag">[Research topic]</span>
-        </article>
+      <h2 id="publications-title">Publications</h2>
+      <div id="publication-list" class="publication-list" aria-live="polite">
+        <p class="contact">Loading publications…</p>
       </div>
     </section>
     <section id="contact" aria-labelledby="contact-title">
@@ -178,5 +166,111 @@
   <footer>
     <div class="wrap">© <span id="year">2026</span> Mingyi Yang</div>
   </footer>
+  <script>
+    (async function renderPublications() {
+      const container = document.getElementById("publication-list");
+      const yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      if (!container) return;
+
+      const isSafeUrl = (rawUrl) => {
+        if (!rawUrl) return false;
+        try {
+          const parsed = new URL(rawUrl, window.location.origin);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      };
+
+      try {
+        const response = await fetch("./publications.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const items = await response.json();
+        if (!Array.isArray(items) || items.length === 0) {
+          container.innerHTML = '<p class="contact">No publications listed yet.</p>';
+          return;
+        }
+
+        const sorted = [...items].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+
+        container.replaceChildren();
+
+        for (const pub of sorted) {
+          const article = document.createElement("article");
+          article.className = "publication";
+
+          const h3 = document.createElement("h3");
+          const linkUrl = isSafeUrl(pub.url)
+            ? pub.url
+            : pub.doi
+              ? `https://doi.org/${encodeURIComponent(pub.doi)}`
+              : "";
+
+          if (linkUrl) {
+            const a = document.createElement("a");
+            a.href = linkUrl;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = pub.title || "Untitled";
+            h3.appendChild(a);
+          } else {
+            h3.textContent = pub.title || "Untitled";
+          }
+          article.appendChild(h3);
+
+          if (pub.authors) {
+            const authorsP = document.createElement("p");
+            authorsP.className = "authors";
+            authorsP.textContent = pub.authors;
+            article.appendChild(authorsP);
+          }
+
+          const venueParts = [pub.venue, pub.year].filter(Boolean);
+          if (venueParts.length > 0 || pub.doi) {
+            const venueP = document.createElement("p");
+            venueP.className = "venue";
+            if (venueParts.length > 0) {
+              venueP.appendChild(document.createTextNode(venueParts.join(" · ")));
+            }
+            if (pub.doi) {
+              if (venueParts.length > 0) {
+                venueP.appendChild(document.createTextNode(" · "));
+              }
+              venueP.appendChild(document.createTextNode("DOI: "));
+              const doiLink = document.createElement("a");
+              doiLink.href = `https://doi.org/${encodeURIComponent(pub.doi)}`;
+              doiLink.target = "_blank";
+              doiLink.rel = "noopener noreferrer";
+              doiLink.textContent = pub.doi;
+              venueP.appendChild(doiLink);
+            }
+            article.appendChild(venueP);
+          }
+
+          if (Array.isArray(pub.tags) && pub.tags.length > 0) {
+            for (const tag of pub.tags) {
+              const span = document.createElement("span");
+              span.className = "tag";
+              span.textContent = tag;
+              article.appendChild(span);
+            }
+          }
+
+          container.appendChild(article);
+        }
+      } catch (err) {
+        container.innerHTML =
+          '<p class="contact">Unable to load publications right now. View my work via <a href="mailto:mingyiy@medisin.uio.no">email</a>.</p>';
+        console.error("Failed to load publications.json:", err);
+      }
+    })();
+  </script>
 </body>
 </html>
