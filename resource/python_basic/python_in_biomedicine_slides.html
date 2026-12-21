@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Python Biomed Guide — Foundations to AI Workflows</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-hover: #0a5f6a;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Accessible syntax tokens for --surface-container-low */
+      --syn-kw: #0a5560;
+      --syn-fn: #1d5e3a;
+      --syn-str: #464994;
+      --syn-num: #0c6672;
+      --syn-com: #46585f;
+
+      /* Fonts */
+      --font-headline: 'Figtree', sans-serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Shared tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.08;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+    }
+    .chapter-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: var(--space-sm);
+    }
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-sm) 0 0;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+    }
+    .mono-inline {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: 0.08em 0.35em;
+      border-radius: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* Header & Progress Strip */
+    .hero-header {
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--card-border);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .progress-strip {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-meta {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+    .progress-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .progress-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Curriculum Jump Nav */
+    .curriculum-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .nav-pill-num {
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded-full);
+      font-size: 0.75rem;
+    }
+
+    /* Part Sections */
+    .part-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--card-border);
+    }
+    .part-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .part-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chapter-block {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Cards & Status Accent Bars (Vitals Treatment 1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+    .status-card[data-status="watch"] { border-left-color: var(--data-3); }
+
+    .wash-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Reassurance Chips (Vitals Treatment 4) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+    .chip[data-status="watch"] {
+      background: color-mix(in srgb, var(--data-3) 14%, var(--background));
+      color: var(--on-surface);
+    }
+
+    /* Callouts */
+    .teacher-tip {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .teacher-tip-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Code blocks */
+    .code-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .code-pre {
+      margin: 0;
+      padding: var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .kw { color: var(--syn-kw); font-weight: 600; }
+    .fn { color: var(--syn-fn); font-weight: 600; }
+    .str { color: var(--syn-str); }
+    .num { color: var(--syn-num); font-weight: 500; }
+    .com { color: var(--syn-com); font-style: italic; }
+    .code-line {
+      display: block;
+      padding: 0.1rem var(--space-xs);
+      border-radius: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-line.is-active {
+      background: var(--surface-container-high);
+      font-weight: 600;
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover { background: var(--surface-container-low); }
+    .btn-ghost {
+      background: var(--background);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Inputs & Labels */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 180px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .input-box, .select-box {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .select-box {
+      padding-right: var(--space-xl);
+      font-family: var(--font-body);
+    }
+    .input-box:focus, .select-box:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Key Figures */
+    .figure-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.is-highlighted td {
+      background: var(--surface-container-low);
+      font-weight: 700;
+    }
+
+    /* Labs & Interactive Elements */
+    .lab-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .gene-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .gene-chip-btn.active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* SVG Charts & DAGs */
+    .viz-wrap {
+      width: 100%;
+      min-height: 190px;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .range-band {
+      fill: var(--tertiary);
+      fill-opacity: 0.14;
+      stroke: none;
+    }
+    .dag-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .dag-node:hover rect {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    /* Quiz Checkpoints */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt.correct {
+      background: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt.incorrect {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: 0.9375rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      display: none;
+    }
+    .quiz-feedback.visible { display: block; }
+
+    /* Agent Steps */
+    .agent-timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .agent-step {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      opacity: 0.65;
+      transition: opacity var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .agent-step.active {
+      opacity: 1;
+      border-top-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .agent-step.done {
+      opacity: 1;
+      border-top-color: var(--tertiary);
+    }
+
+    /* Footer */
+    .guide-footer {
+      border-top: var(--card-border);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .split-grid, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .progress-strip {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO & ORIENTATION -->
+      <header class="hero-header">
+        <div>
+          <span class="kicker">Biomedical Computing Curriculum · Python Teacher’s Guide</span>
+          <h1 class="title">Python Biomed Guide</h1>
+          <p class="lede">
+            A plain-language, step-by-step guide to Python for biomedical data analysis. Learn how single lab measurements become structured cohorts, automated QC loops, reusable functions, Snakemake pipelines, and grounded AI research agents.
+          </p>
+        </div>
+
+        <div class="progress-strip" aria-label="Curriculum Progress">
+          <div class="progress-meta">
+            <div class="progress-label-row">
+              <span>Study Checkpoints</span>
+              <span id="progress-text">0 of 6 completed</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar-role">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+          <div class="progress-actions">
+            <button type="button" class="btn btn-secondary" onclick="exportStudyNotes()">
+              <i data-lucide="download" aria-hidden="true"></i> Export Study Sheet
+            </button>
+            <button type="button" class="btn btn-ghost" id="reset-progress-btn" onclick="resetProgress(this)">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+
+        <nav class="curriculum-nav" aria-label="Guide Sections">
+          <a class="nav-pill" href="#part-1"><span class="nav-pill-num">01</span> Elements &amp; Structures</a>
+          <a class="nav-pill" href="#part-2"><span class="nav-pill-num">02</span> Operations &amp; Loops</a>
+          <a class="nav-pill" href="#part-3"><span class="nav-pill-num">03</span> Functions &amp; Classes</a>
+          <a class="nav-pill" href="#part-4"><span class="nav-pill-num">04</span> Packages &amp; Snakemake</a>
+          <a class="nav-pill" href="#part-5"><span class="nav-pill-num">05</span> AI Agents &amp; Practice</a>
+        </nav>
+      </header>
+
+      <!-- ========================================================= -->
+      <!-- PART 1: ELEMENTS & DATA STRUCTURES                        -->
+      <!-- ========================================================= -->
+      <section id="part-1" class="part-section">
+        <div class="part-header">
+          <span class="kicker">Part 1 · Foundations</span>
+          <h2 class="section-title">Every biomedical dataset begins as four basic Python elements</h2>
+          <p class="lede">Before analyzing RNA-seq matrices or patient records, Python needs to know whether a value is text, a whole count, a decimal measurement, or a true/false flag—and which container holds it safely.</p>
+        </div>
+
+        <!-- Chapter 1: Elements -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">1. Primitive Elements: <span class="mono-inline">str</span>, <span class="mono-inline">int</span>, <span class="mono-inline">float</span>, and <span class="mono-inline">bool</span></h3>
+          <p>
+            Think of variables as labeled specimen tubes in a wet lab. When you write <span class="mono-inline">glucose = 94.5</span>, Python stores the number in memory and attaches the label <span class="mono-inline">glucose</span> to it. Unlike spreadsheets where a cell silently guesses formats, Python tracks exact data types because math behaves differently on text than on numbers.
+          </p>
+
+          <div class="card-grid">
+            <div class="status-card" data-status="info">
+              <div class="figure-label">Text Sequence · str</div>
+              <div class="figure-val">"ATGGCC"</div>
+              <p class="figure-caption">Wrapped in quotes. Used for DNA/protein sequences, gene symbols (<span class="mono-inline">"TP53"</span>), and patient IDs. Supports slicing like <span class="mono-inline">seq[0:3]</span> for the first codon.</p>
+            </div>
+            <div class="status-card" data-status="info">
+              <div class="figure-label">Whole Count · int</div>
+              <div class="figure-val">4200</div>
+              <p class="figure-caption">Exact integers with no decimal point. Used for sequencing read counts, cell counts, chromosome positions, and age in years.</p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <div class="figure-label">Measurement · float</div>
+              <div class="figure-val">98.6</div>
+              <p class="figure-caption">Numbers with decimals. Used for lab concentrations (mg/dL), gene expression (TPM), fold change, and statistical <em>p</em>-values.</p>
+            </div>
+            <div class="status-card" data-status="watch">
+              <div class="figure-label">Logical Flag · bool</div>
+              <div class="figure-val">True</div>
+              <p class="figure-caption">Only <span class="mono-inline">True</span> or <span class="mono-inline">False</span> (capitalized!). Drives quality control filters such as <span class="mono-inline">passed_qc = reads &gt;= 1000</span>.</p>
+            </div>
+          </div>
+
+          <div class="teacher-tip">
+            <div class="teacher-tip-title"><i data-lucide="lightbulb" aria-hidden="true"></i> Teacher’s Tip: Beware the CSV String Trap</div>
+            <p>When reading text files, numbers often arrive as strings like <span class="mono-inline">"110"</span>. Adding <span class="mono-inline">"110" + "5"</span> glues text into <span class="mono-inline">"1105"</span> instead of <span class="mono-inline">115</span>. Always check with <span class="mono-inline">type(val)</span> and convert using <span class="mono-inline">int(val)</span> or <span class="mono-inline">float(val)</span> before doing math.</p>
+          </div>
+
+          <!-- Interactive Lab 1: Type Inspector -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="flask-conical" aria-hidden="true"></i> Interactive Lab: Biomedical Type Inspector</div>
+              <span class="chip" data-status="info" id="lab1-type-chip">type: str</span>
+            </div>
+            <div class="btn-row" role="group" aria-label="Sample Presets">
+              <button type="button" class="btn btn-ghost is-selected" id="preset-dna" onclick="setLab1Preset('dna', this)">DNA Codon ("ATGGCC")</button>
+              <button type="button" class="btn btn-ghost" id="preset-reads" onclick="setLab1Preset('reads', this)">Read Count (4200)</button>
+              <button type="button" class="btn btn-ghost" id="preset-pval" onclick="setLab1Preset('pval', this)">Adjusted p-val (0.014)</button>
+              <button type="button" class="btn btn-ghost" id="preset-qc" onclick="setLab1Preset('qc', this)">QC Passed (True)</button>
+              <button type="button" class="btn btn-ghost" id="preset-trap" onclick="setLab1Preset('trap', this)">CSV Trap ("110")</button>
+            </div>
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="lab1-input">Inspect or edit Python expression</label>
+                <input class="input-box" id="lab1-input" type="text" value='"ATGGCC"' oninput="evaluateLab1()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="lab1-op">Operation to test</label>
+                <select class="select-box" id="lab1-op" onchange="evaluateLab1()">
+                  <option value="type">type(x) — inspect element class</option>
+                  <option value="add">x + x — test addition vs concatenation</option>
+                  <option value="float">float(x) — convert to decimal</option>
+                  <option value="bool">bool(x) — check truthiness</option>
+                  <option value="len">len(x) — measure sequence length</option>
+                </select>
+              </div>
+            </div>
+            <div class="status-card" id="lab1-result-card" data-status="info">
+              <div class="figure-label" id="lab1-op-label">Python Result</div>
+              <div class="figure-val" id="lab1-result-val" style="font-family: var(--font-mono); font-size: 1.3rem;">&lt;class 'str'&gt;</div>
+              <p class="figure-caption" id="lab1-explanation">A string holds 6 nucleotide characters. Slicing x[0:3] extracts the start codon "ATG".</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 2: Data Structures -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">2. Organizing Data: <span class="mono-inline">list</span>, <span class="mono-inline">tuple</span>, <span class="mono-inline">dict</span>, and <span class="mono-inline">set</span></h3>
+          <p>
+            Single variables rarely travel alone in biology. You might track 20,000 genes, pair each patient ID with a diagnosis, or compare mutated genes between two tumor cohorts. Python gives you four core containers—choosing the right one makes your code faster and prevents accidental edits.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Structure</th>
+                  <th>Syntax Example</th>
+                  <th>Mutable?</th>
+                  <th>Biomedical Use Case &amp; Key Operation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>List</strong> <span class="mono-inline">list</span></td>
+                  <td><span class="mono-inline">["TP53", "BRCA1", "EGFR"]</span></td>
+                  <td><span class="chip" data-status="ok">Editable</span></td>
+                  <td>Ordered samples or time-series readings. Add items with <span class="mono-inline">.append()</span>; access first item with <span class="mono-inline">genes[0]</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tuple</strong> <span class="mono-inline">tuple</span></td>
+                  <td><span class="mono-inline">("chr17", 43044295, 43125483)</span></td>
+                  <td><span class="chip" data-status="info">Locked</span></td>
+                  <td>Fixed genomic coordinates or RGB stain channels that must never change mid-analysis.</td>
+                </tr>
+                <tr>
+                  <td><strong>Dictionary</strong> <span class="mono-inline">dict</span></td>
+                  <td><span class="mono-inline">{"AUG": "Met", "UGG": "Trp"}</span></td>
+                  <td><span class="chip" data-status="ok">Editable</span></td>
+                  <td>Instant key-to-value lookup: codon tables, patient metadata, or mapping gene IDs to counts via <span class="mono-inline">.get()</span>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Set</strong> <span class="mono-inline">set</span></td>
+                  <td><span class="mono-inline">{"TP53", "KRAS", "PIK3CA"}</span></td>
+                  <td><span class="chip" data-status="ok">Unique</span></td>
+                  <td>Automatically removes duplicates and computes pathway overlaps using <span class="mono-inline">&amp;</span> (intersection) and <span class="mono-inline">-</span> (difference).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Lab 2: Set & Dict Cohort Explorer -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="git-compare" aria-hidden="true"></i> Interactive Lab: Gene Cohort <span class="mono-inline">set</span> &amp; <span class="mono-inline">dict</span> Explorer</div>
+              <span class="chip" data-status="ok" id="lab2-count-chip">2 shared genes</span>
+            </div>
+            <p class="figure-caption">Toggle genes in Cohort A and Cohort B, then pick a Python <span class="mono-inline">set</span> operation or <span class="mono-inline">dict</span> lookup to see the live expression and result.</p>
+
+            <div class="two-col">
+              <div class="wash-band">
+                <div class="figure-label">Cohort A (Liver Tumor Set)</div>
+                <div class="btn-row" id="cohort-a-buttons">
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('A', 'TP53', this)">TP53</button>
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('A', 'CTNNB1', this)">CTNNB1</button>
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('A', 'MYC', this)">MYC</button>
+                  <button type="button" class="gene-chip-btn" onclick="toggleGene('A', 'BRAF', this)">BRAF</button>
+                  <button type="button" class="gene-chip-btn" onclick="toggleGene('A', 'EGFR', this)">EGFR</button>
+                </div>
+              </div>
+              <div class="wash-band">
+                <div class="figure-label">Cohort B (Lung Tumor Set)</div>
+                <div class="btn-row" id="cohort-b-buttons">
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('B', 'TP53', this)">TP53</button>
+                  <button type="button" class="gene-chip-btn" onclick="toggleGene('B', 'CTNNB1', this)">CTNNB1</button>
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('B', 'MYC', this)">MYC</button>
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('B', 'EGFR', this)">EGFR</button>
+                  <button type="button" class="gene-chip-btn active" onclick="toggleGene('B', 'KRAS', this)">KRAS</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Set and Dict Operations">
+              <button type="button" class="btn btn-primary" id="op-inter" onclick="setLab2Op('intersection', this)">cohort_a &amp; cohort_b (Overlap)</button>
+              <button type="button" class="btn btn-ghost" id="op-union" onclick="setLab2Op('union', this)">cohort_a | cohort_b (All Unique)</button>
+              <button type="button" class="btn btn-ghost" id="op-diff" onclick="setLab2Op('diff', this)">cohort_a - cohort_b (Only A)</button>
+              <button type="button" class="btn btn-ghost" id="op-dict" onclick="setLab2Op('dict', this)">gene_roles.get(gene) (Dict Lookup)</button>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header">
+                <span id="lab2-code-title">Python Set Intersection</span>
+                <span>Live Output</span>
+              </div>
+              <pre class="code-pre" id="lab2-code-output"></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PART 2: OPERATIONS, CONDITIONALS & LOOPS                  -->
+      <!-- ========================================================= -->
+      <section id="part-2" class="part-section">
+        <div class="part-header">
+          <span class="kicker">Part 2 · Logic &amp; Automation</span>
+          <h2 class="section-title">Automating calculations and clinical triage across hundreds of samples</h2>
+          <p class="lede">Once your data lives in variables and lists, Python shines at applying the exact same mathematical rule and clinical decision tree to every patient or sequence without copy-paste errors.</p>
+        </div>
+
+        <!-- Chapter 3: Data & Calculation Operations -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">3. Calculation &amp; String Operations on Sequences</h3>
+          <p>
+            Python uses <span class="mono-inline">+ - * /</span> for arithmetic, <span class="mono-inline">**</span> for exponents (like <span class="mono-inline">2 ** log2_fc</span>), and <span class="mono-inline">round(val, 2)</span> for clean reporting. For DNA strings, built-in methods like <span class="mono-inline">.upper()</span>, <span class="mono-inline">.count("G")</span>, and <span class="mono-inline">.replace("T", "U")</span> let you normalize sequences and transcribe DNA into mRNA in one line.
+          </p>
+
+          <!-- Interactive Lab 3: GC Content & Transcription -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="dna" aria-hidden="true"></i> Interactive Lab: DNA GC-Content &amp; Transcription Calculator</div>
+              <span class="chip" id="gc-range-chip" data-status="ok">Coding GC% in range (40–60%)</span>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="dna-seq-input">Enter DNA template (A, T, G, C — lowercase accepted)</label>
+                <input class="input-box" id="dna-seq-input" type="text" value="atggccattgtaatgggccgctgaaagggtgcccgatag" oninput="updateDnaLab()">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-ghost" onclick="loadDnaPreset('ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG')">Exon Preset</button>
+                <button type="button" class="btn btn-ghost" onclick="loadDnaPreset('GCGCGCGGCGCGCGGCGCGC')">CpG Island (High GC)</button>
+                <button type="button" class="btn btn-ghost" onclick="loadDnaPreset('ATATATATAAATATATTAA')">TATA Box (AT-Rich)</button>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="code-panel">
+                <div class="code-header"><span>Step-by-step Python Operations</span><span>Sequence Math</span></div>
+                <pre class="code-pre" id="dna-code-pre"></pre>
+              </div>
+
+              <div class="status-card" id="dna-summary-card" data-status="ok">
+                <div class="figure-label">Calculated GC Content</div>
+                <div class="figure-val" id="gc-percent-val">56.4%</div>
+                <p class="figure-caption" id="dna-rna-preview">mRNA: AUGGCCAUUGUAAUGGGCCGCUGAAAGGGUGCCCGAUAG</p>
+                <div style="margin-top: var(--space-md);">
+                  <div class="figure-label" style="margin-bottom: var(--space-xs);">GC% vs Typical Coding Exon Band (40%–60%)</div>
+                  <svg viewBox="0 0 300 54" width="100%" height="54" aria-label="GC content target band meter">
+                    <rect x="10" y="16" width="280" height="16" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                    <rect x="122" y="16" width="56" height="16" class="range-band"></rect>
+                    <line x1="122" y1="12" x2="122" y2="36" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3,2"></line>
+                    <line x1="178" y1="12" x2="178" y2="36" stroke="var(--outline)" stroke-width="1" stroke-dasharray="3,2"></line>
+                    <circle id="gc-marker-dot" cx="168" cy="24" r="6" fill="var(--primary)"></circle>
+                    <text x="10" y="48" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">0%</text>
+                    <text x="115" y="48" font-family="Figtree, sans-serif" font-size="10" fill="var(--secondary)">40%</text>
+                    <text x="172" y="48" font-family="Figtree, sans-serif" font-size="10" fill="var(--secondary)">60%</text>
+                    <text x="270" y="48" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">100%</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 4: Conditionals & For Loops -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">4. Decision Trees (<span class="mono-inline">if / elif / else</span>) Inside a <span class="mono-inline">for</span> Loop</h3>
+          <p>
+            A <span class="mono-inline">for</span> loop picks up one item at a time from a list—just like a liquid-handling robot moving column by column across a 96-well plate. Inside the loop, <span class="mono-inline">if / elif / else</span> checks each reading from highest urgency down to normal. <strong>Order matters:</strong> Python stops at the first matching condition!
+          </p>
+
+          <!-- Interactive Lab 4: Cohort Loop Stepper -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="play" aria-hidden="true"></i> Interactive Lab: Step-Through Fasting Glucose Triage Loop</div>
+              <span class="chip" data-status="info" id="loop-step-chip">Ready · 0 / 5 processed</span>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="glucose-thresh-slider">Alert Cutoff (Diabetes threshold: <span id="glucose-thresh-label">126</span> mg/dL)</label>
+                <input type="range" id="glucose-thresh-slider" min="110" max="150" step="2" value="126" oninput="syncGlucoseFromSlider(this.value)">
+              </div>
+              <div class="field-group" style="max-width: 140px;">
+                <label class="field-label" for="glucose-thresh-num">Exact cutoff</label>
+                <input type="number" class="input-box" id="glucose-thresh-num" min="110" max="150" step="2" value="126" oninput="syncGlucoseFromNumber(this.value)">
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="stepLoopPatient()">Step Next Patient</button>
+                <button type="button" class="btn btn-secondary" onclick="runAllLoopPatients()">Run Full Loop</button>
+                <button type="button" class="btn btn-ghost" onclick="resetLoopLab()">Reset</button>
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="code-panel">
+                <div class="code-header"><span>Python Loop Execution</span><span>Indentation = Scope</span></div>
+                <pre class="code-pre" id="loop-code-pre"></pre>
+              </div>
+
+              <div style="display: grid; gap: var(--space-md);">
+                <div class="viz-wrap" style="min-height: 205px;">
+                  <div class="figure-label" style="margin-bottom: var(--space-xs);">Cohort Readings vs Healthy Band (70–99 mg/dL)</div>
+                  <svg id="glucose-svg" viewBox="0 0 360 165" width="100%" height="165" aria-label="Fasting glucose chart with healthy reference range band"></svg>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Patient</th>
+                        <th>Glucose</th>
+                        <th>Triage Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="loop-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PART 3: FUNCTIONS & CLASSES                               -->
+      <!-- ========================================================= -->
+      <section id="part-3" class="part-section">
+        <div class="part-header">
+          <span class="kicker">Part 3 · Reusable Architecture</span>
+          <h2 class="section-title">Packaging clinical formulas with <span class="mono-inline">def</span> and modeling samples with <span class="mono-inline">class</span></h2>
+          <p class="lede">Professional bioinformatics scripts never repeat the same logic ten times. Functions package verbs (actions you run), while classes package nouns (patients, reads, or machine learning models that carry data and behavior together).</p>
+        </div>
+
+        <!-- Chapter 5: Functions -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">5. Defining Functions with <span class="mono-inline">def</span></h3>
+          <p>
+            Use <span class="mono-inline">def</span> to give a calculation a clean name, default parameters, and a <span class="mono-inline">return</span> value. A critical distinction for beginners: <span class="mono-inline">print()</span> only displays text for human eyes, whereas <span class="mono-inline">return</span> hands the computed number back to your pipeline so downstream steps can use it.
+          </p>
+
+          <div class="code-panel">
+            <div class="code-header"><span>Function Anatomy · Normalization &amp; Default Thresholds</span><span>reusable.py</span></div>
+            <pre class="code-pre"><span class="kw">def</span> <span class="fn">is_significant_deg</span>(fold_change, padj, p_cutoff=<span class="num">0.05</span>):
+    <span class="com">"""Return True if gene passes both fold-change and FDR cutoffs."""</span>
+    <span class="kw">return</span> <span class="fn">abs</span>(fold_change) &gt;= <span class="num">1.5</span> <span class="kw">and</span> padj &lt; p_cutoff
+
+<span class="com"># Call with default p_cutoff=0.05, or override for stricter FDR</span>
+brca1_hit = <span class="fn">is_significant_deg</span>(<span class="num">2.4</span>, <span class="num">0.008</span>)
+tp53_strict = <span class="fn">is_significant_deg</span>(-<span class="num">1.8</span>, <span class="num">0.02</span>, p_cutoff=<span class="num">0.01</span>)</pre>
+          </div>
+        </article>
+
+        <!-- Chapter 6: Classes & Models -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">6. Object-Oriented Modeling: <span class="mono-inline">class</span> Blueprints &amp; ML Models</h3>
+          <p>
+            A <span class="mono-inline">class</span> is a blueprint; an <strong>object</strong> is one concrete specimen built from it. Inside a class, <span class="mono-inline">__init__</span> sets up the object’s attributes (<span class="mono-inline">self.gene</span>, <span class="mono-inline">self.tpm</span>), and methods are functions attached to that object. Every major biomedical AI library—from <span class="mono-inline">scikit-learn</span> to <span class="mono-inline">PyTorch</span>—uses this exact pattern (<span class="mono-inline">model = RandomForestClassifier()</span> followed by <span class="mono-inline">model.fit(X, y)</span> and <span class="mono-inline">model.predict(X_test)</span>).
+          </p>
+
+          <!-- Interactive Lab 5: PatientSample Object Builder -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="box" aria-hidden="true"></i> Interactive Lab: Construct &amp; Inspect a <span class="mono-inline">PatientSample</span> Object</div>
+              <span class="chip" id="obj-status-chip" data-status="watch">Overexpressed</span>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="obj-id">sample_id (str)</label>
+                <input class="input-box" id="obj-id" type="text" value="PT_042" oninput="updateObjectLab()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="obj-gene">gene (str)</label>
+                <input class="input-box" id="obj-gene" type="text" value="HER2" oninput="updateObjectLab()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="obj-tpm">tpm (float: <span id="obj-tpm-lbl">64.0</span>)</label>
+                <input type="range" id="obj-tpm" min="1" max="128" step="1" value="64" oninput="updateObjectLab()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="obj-baseline">healthy_baseline (float)</label>
+                <input class="input-box" id="obj-baseline" type="number" min="1" max="100" step="1" value="8" oninput="updateObjectLab()">
+              </div>
+            </div>
+
+            <div class="split-grid">
+              <div class="code-panel">
+                <div class="code-header"><span>Class Blueprint &amp; Live Instance</span><span>sample_model.py</span></div>
+                <pre class="code-pre" id="obj-code-pre"></pre>
+              </div>
+              <div class="status-card" id="obj-card" data-status="watch">
+                <div class="figure-label">Object State &amp; Methods</div>
+                <div class="figure-val" id="obj-fc-val">log2FC = +3.00</div>
+                <p class="figure-caption" id="obj-desc">sample.classify() returns "Elevated (&gt;= 2.0x baseline)". Attributes live inside self while methods compute new clinical insights on demand.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PART 4: PACKAGES, ENVIRONMENTS & SNAKEMAKE                -->
+      <!-- ========================================================= -->
+      <section id="part-4" class="part-section">
+        <div class="part-header">
+          <span class="kicker">Part 4 · Reproducible Bioinformatics</span>
+          <h2 class="section-title">Scaling from a single notebook to reproducible lab pipelines</h2>
+          <p class="lede">Real biomedical research requires standing on the shoulders of tested packages, locking exact library versions in isolated environments, and orchestrating multi-step sequencing workflows with Snakemake.</p>
+        </div>
+
+        <!-- Chapter 7: Packages & Tools -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">7. Essential Biomedical Packages &amp; Tools</h3>
+          <p>
+            Don’t rewrite matrix math or FASTA parsers from scratch. Import specialized packages with standard aliases so any bioinformatician can immediately read your code. Filter the stack below by task:
+          </p>
+
+          <div class="btn-row" role="group" aria-label="Filter packages by domain">
+            <button type="button" class="btn btn-primary" onclick="filterPackages('all', this)">All Packages</button>
+            <button type="button" class="btn btn-ghost" onclick="filterPackages('data', this)">Data &amp; Plotting</button>
+            <button type="button" class="btn btn-ghost" onclick="filterPackages('bio', this)">Genomics &amp; Single-Cell</button>
+            <button type="button" class="btn btn-ghost" onclick="filterPackages('ml', this)">Modeling &amp; AI</button>
+          </div>
+
+          <div class="card-grid" id="package-grid"></div>
+        </article>
+
+        <!-- Chapter 8: Environment Creation -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">8. Creating Isolated Python Environments (<span class="mono-inline">conda</span> &amp; <span class="mono-inline">venv</span>)</h3>
+          <p>
+            Why create a separate environment for every project? Imagine Project A needs <span class="mono-inline">scanpy 1.9</span> while Project B needs <span class="mono-inline">scanpy 1.10</span>. Installing everything globally breaks older scripts and ruins reproducibility for peer review. Use <span class="mono-inline">conda</span> (or <span class="mono-inline">mamba</span>) when you need C/R bioinformatics tools like <span class="mono-inline">samtools</span> alongside Python, or <span class="mono-inline">venv</span> for pure-Python projects.
+          </p>
+
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="terminal" aria-hidden="true"></i> Environment Setup Command Builder</div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="env-conda-btn" onclick="setEnvTool('conda', this)">Conda / Bioconda</button>
+                <button type="button" class="btn btn-ghost" id="env-venv-btn" onclick="setEnvTool('venv', this)">Python venv + pip</button>
+              </div>
+            </div>
+            <div class="code-panel">
+              <div class="code-header"><span id="env-header-lbl">Recommended for Genomics (Python + CLI Tools)</span><span>Shell Commands</span></div>
+              <pre class="code-pre" id="env-code-pre"></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 9: Snakemake Pipeline -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">9. Reproducible Pipeline Workflows with Snakemake</h3>
+          <p>
+            When you have 48 patient FASTQ files, running scripts manually is fragile. <strong>Snakemake</strong> solves this by letting you define modular <em>rules</em> that connect inputs to outputs using wildcards like <span class="mono-inline">{sample}</span>. Snakemake automatically builds a Directed Acyclic Graph (DAG), skips steps whose output files are already up to date, and runs independent samples in parallel across CPU cores.
+          </p>
+
+          <!-- Interactive Lab 6: Snakemake DAG Explorer -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="workflow" aria-hidden="true"></i> Interactive Lab: RNA-seq Snakemake DAG Explorer</div>
+              <span class="chip" data-status="info" id="snake-sample-chip">Active wildcard: sample = "PT_01"</span>
+            </div>
+
+            <div class="btn-row" role="group" aria-label="Select Sample Wildcard">
+              <button type="button" class="btn btn-primary" onclick="setSnakeSample('PT_01', this)">Sample: PT_01</button>
+              <button type="button" class="btn btn-ghost" onclick="setSnakeSample('PT_02', this)">Sample: PT_02</button>
+              <button type="button" class="btn btn-ghost" onclick="setSnakeSample('CTRL_01', this)">Sample: CTRL_01</button>
+            </div>
+
+            <p class="figure-caption">Click any rule node in the pipeline diagram below to inspect its Snakemake rule definition and wildcard file paths.</p>
+
+            <div class="viz-wrap" style="min-height: 150px; overflow-x: auto;">
+              <svg id="snakemake-svg" viewBox="0 0 760 130" width="100%" height="130" aria-label="Snakemake RNA-seq workflow diagram"></svg>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header"><span id="snake-rule-title">Rule: align_reads</span><span>Snakefile</span></div>
+              <pre class="code-pre" id="snake-code-pre"></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PART 5: AI AGENTS & CHECKPOINTS                           -->
+      <!-- ========================================================= -->
+      <section id="part-5" class="part-section">
+        <div class="part-header">
+          <span class="kicker">Part 5 · Modern Computational Biology</span>
+          <h2 class="section-title">How Python powers biomedical AI agents—and your practice checkpoints</h2>
+          <p class="lede">An AI research agent isn’t magic—it is built directly from the exact Python structures you just learned: lists of message dictionaries, typed <span class="mono-inline">def</span> tools, and a decision loop that verifies biological facts instead of guessing.</p>
+        </div>
+
+        <!-- Chapter 10: Python in AI Agent -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">10. Anatomy of a Biomedical AI Agent in Python</h3>
+          <p>
+            Language models are great at reasoning, but they should never do arithmetic or sequence lookups from memory. A Python AI agent gives the model a toolkit of deterministic <span class="mono-inline">def</span> functions (e.g., querying gene annotations or computing GC%), loops until the tool returns verified data, and formats the answer cleanly.
+          </p>
+
+          <!-- Interactive Lab 7: AI Agent Loop Simulator -->
+          <div class="lab-box">
+            <div class="lab-head">
+              <div class="lab-title"><i data-lucide="cpu" aria-hidden="true"></i> Interactive Lab: Step Through a Python AI Agent Loop</div>
+              <span class="chip" data-status="info" id="agent-stage-chip">Stage 1 of 4</span>
+            </div>
+
+            <div class="control-row">
+              <div class="field-group">
+                <label class="field-label" for="agent-task-select">Select biomedical query</label>
+                <select class="select-box" id="agent-task-select" onchange="resetAgentSim()">
+                  <option value="her2">Check HER2 expression in PT_042 and classify risk</option>
+                  <option value="codon">Compute GC% of ATGGCCATTGTA and transcribe to mRNA</option>
+                </select>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="advanceAgentStep()">Next Agent Step</button>
+                <button type="button" class="btn btn-ghost" onclick="resetAgentSim()">Restart</button>
+              </div>
+            </div>
+
+            <div class="agent-timeline" id="agent-timeline">
+              <div class="agent-step active" id="agent-card-0">
+                <div class="figure-label">1 · User Prompt (list[dict])</div>
+                <p class="figure-caption">Query packed into a Python message dictionary.</p>
+              </div>
+              <div class="agent-step" id="agent-card-1">
+                <div class="figure-label">2 · Tool Plan (if / dict)</div>
+                <p class="figure-caption">Model selects which Python <span class="mono-inline">def</span> tool to call.</p>
+              </div>
+              <div class="agent-step" id="agent-card-2">
+                <div class="figure-label">3 · Python Execution (def)</div>
+                <p class="figure-caption">Deterministic code runs on real lab data.</p>
+              </div>
+              <div class="agent-step" id="agent-card-3">
+                <div class="figure-label">4 · Grounded Output (class)</div>
+                <p class="figure-caption">Verified numbers returned in structured report.</p>
+              </div>
+            </div>
+
+            <div class="code-panel">
+              <div class="code-header"><span id="agent-code-title">Stage 1: Message Dictionary Passed to Agent</span><span>agent_loop.py</span></div>
+              <pre class="code-pre" id="agent-code-pre"></pre>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 11: Interactive Practice Checkpoints -->
+        <article class="chapter-block reveal">
+          <h3 class="chapter-title">11. Teacher’s Practice Checkpoints</h3>
+          <p>
+            Test your Python intuition on six realistic biomedical scenarios. Your progress saves automatically in your notebook session so you can pick up right where you left off.
+          </p>
+
+          <div class="card-grid" id="quiz-container"></div>
+        </article>
+      </section>
+
+      <!-- FOOTER & ATTRIBUTION -->
+      <footer class="guide-footer">
+        <p><strong>Curriculum &amp; Sources:</strong> Built from the Python Biomed Guide curriculum notes (covering primitive elements, core data structures, operations, loops, conditionals, functions, classes, packages, environments, Snakemake pipelines, and Python AI agents) and the introductory Python level-1 reference material at <span class="mono-inline">mingyi2013.github.io</span>.</p>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // STATE & PERSISTENCE
+    // =========================================================
+    const TOTAL_QUIZZES = 6;
+    let appState = {
+      completedQuizzes: {},
+      cohortA: ['TP53', 'CTNNB1', 'MYC'],
+      cohortB: ['TP53', 'MYC', 'EGFR', 'KRAS'],
+      glucoseCutoff: 126
+    };
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.completedQuizzes && typeof saved.completedQuizzes === 'object') {
+              appState.completedQuizzes = saved.completedQuizzes;
+            }
+            if (Array.isArray(saved.cohortA)) appState.cohortA = saved.cohortA;
+            if (Array.isArray(saved.cohortB)) appState.cohortB = saved.cohortB;
+            if (typeof saved.glucoseCutoff === 'number') appState.glucoseCutoff = saved.glucoseCutoff;
+          }
+        } catch (err) {
+          // Safe fallback if host state is empty
+        }
+      }
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    // =========================================================
+    // LAB 1: TYPE INSPECTOR
+    // =========================================================
+    const LAB1_PRESETS = {
+      dna: { val: `"ATGGCC"`, op: 'type' },
+      reads: { val: `4200`, op: 'type' },
+      pval: { val: `0.014`, op: 'type' },
+      qc: { val: `True`, op: 'type' },
+      trap: { val: `"110"`, op: 'add' }
+    };
+
+    function setLab1Preset(key, btn) {
+      const preset = LAB1_PRESETS[key];
+      if (!preset) return;
+      const inputEl = document.getElementById('lab1-input');
+      const opEl = document.getElementById('lab1-op');
+      if (inputEl) inputEl.value = preset.val;
+      if (opEl) opEl.value = preset.op;
+
+      const siblings = btn ? btn.parentElement.querySelectorAll('.btn') : [];
+      siblings.forEach(b => b.classList.remove('is-selected'));
+      if (btn) btn.classList.add('is-selected');
+      evaluateLab1();
+    }
+
+    function parsePythonLiteral(raw) {
+      const s = raw.trim();
+      if ((s.startsWith(`"`) && s.endsWith(`"`)) || (s.startsWith(`'`) && s.endsWith(`'`))) {
+        if (s.length >= 2) return { pyType: 'str', jsVal: s.slice(1, -1), raw: s };
+      }
+      if (s === 'True') return { pyType: 'bool', jsVal: true, raw: s };
+      if (s === 'False') return { pyType: 'bool', jsVal: false, raw: s };
+      if (/^-?\d+$/.test(s)) return { pyType: 'int', jsVal: parseInt(s, 10), raw: s };
+      if (/^-?\d+\.\d+$/.test(s)) return { pyType: 'float', jsVal: parseFloat(s), raw: s };
+      return { pyType: 'str (unquoted)', jsVal: s, raw: `"${s}"` };
+    }
+
+    function evaluateLab1() {
+      const inputEl = document.getElementById('lab1-input');
+      const opEl = document.getElementById('lab1-op');
+      const chipEl = document.getElementById('lab1-type-chip');
+      const cardEl = document.getElementById('lab1-result-card');
+      const valEl = document.getElementById('lab1-result-val');
+      const expEl = document.getElementById('lab1-explanation');
+      const opLbl = document.getElementById('lab1-op-label');
+      if (!inputEl || !opEl || !chipEl || !cardEl || !valEl || !expEl || !opLbl) return;
+
+      const parsed = parsePythonLiteral(inputEl.value);
+      const op = opEl.value;
+      chipEl.textContent = `type: ${parsed.pyType}`;
+
+      let resultText = '';
+      let explanation = '';
+      let status = 'info';
+
+      if (op === 'type') {
+        opLbl.textContent = `type(${parsed.raw})`;
+        resultText = `<class '${parsed.pyType.split(' ')[0]}'>`;
+        if (parsed.pyType === 'str') {
+          explanation = `Text sequence of length ${parsed.jsVal.length}. Useful for DNA bases, gene names, or sample IDs.`;
+        } else if (parsed.pyType === 'int') {
+          explanation = `Whole integer count (${parsed.jsVal}). Safe for indexing lists and exact read counts.`;
+        } else if (parsed.pyType === 'float') {
+          explanation = `Decimal measurement (${parsed.jsVal}). Standard for p-values, TPM expression, and lab assays.`;
+          status = 'ok';
+        } else if (parsed.pyType === 'bool') {
+          explanation = `Logical flag (${parsed.jsVal ? 'True' : 'False'}). Controls if/elif quality filters.`;
+          status = 'watch';
+        } else {
+          explanation = `Unquoted text would raise a NameError unless wrapped in quotes as a string.`;
+          status = 'alert';
+        }
+      } else if (op === 'add') {
+        opLbl.textContent = `${parsed.raw} + ${parsed.raw}`;
+        if (parsed.pyType.startsWith('str')) {
+          resultText = `"${parsed.jsVal}${parsed.jsVal}"`;
+          explanation = `Watch out! Adding two strings concatenates text instead of doing math. Convert with float() or int() first.`;
+          status = 'watch';
+        } else if (parsed.pyType === 'bool') {
+          const sum = (parsed.jsVal ? 1 : 0) * 2;
+          resultText = `${sum}`;
+          explanation = `Python treats True as 1 and False as 0 in arithmetic—useful for counting how many samples passed QC!`;
+          status = 'ok';
+        } else {
+          resultText = `${Number((parsed.jsVal + parsed.jsVal).toFixed(4))}`;
+          explanation = `Numeric addition works as expected on int and float values.`;
+          status = 'ok';
+        }
+      } else if (op === 'float') {
+        opLbl.textContent = `float(${parsed.raw})`;
+        const num = Number(parsed.jsVal);
+        if (!Number.isNaN(num) && parsed.jsVal !== '') {
+          resultText = `${num.toFixed(1)}`;
+          explanation = `Successfully cast to a decimal float so you can divide, average, or compute log2 ratios.`;
+          status = 'ok';
+        } else {
+          resultText = `ValueError: could not convert string to float`;
+          explanation = `Non-numeric text like "${parsed.jsVal}" cannot become a float. Clean missing markers like "NA" first.`;
+          status = 'alert';
+        }
+      } else if (op === 'bool') {
+        opLbl.textContent = `bool(${parsed.raw})`;
+        const truthy = Boolean(parsed.jsVal);
+        resultText = truthy ? `True` : `False`;
+        explanation = truthy
+          ? `Non-empty strings and non-zero numbers evaluate to True.`
+          : `Empty strings (""), 0, and 0.0 evaluate to False—handy for catching missing lab entries.`;
+        status = truthy ? 'ok' : 'watch';
+      } else if (op === 'len') {
+        opLbl.textContent = `len(${parsed.raw})`;
+        if (parsed.pyType.startsWith('str')) {
+          resultText = `${parsed.jsVal.length}`;
+          explanation = `len() counts characters in a string (e.g., sequence length in base pairs).`;
+          status = 'ok';
+        } else {
+          resultText = `TypeError: object of type '${parsed.pyType}' has no len()`;
+          explanation = `len() works on sequences and collections (str, list, dict, set), not single numbers or booleans.`;
+          status = 'alert';
+        }
+      }
+
+      valEl.textContent = resultText;
+      expEl.textContent = explanation;
+      cardEl.setAttribute('data-status', status);
+    }
+
+    // =========================================================
+    // LAB 2: COHORT SET & DICT EXPLORER
+    // =========================================================
+    const GENE_ROLES = {
+      TP53: `Tumor suppressor (cell cycle arrest)`,
+      CTNNB1: `Wnt signaling transcription factor`,
+      MYC: `Proto-oncogene (proliferation)`,
+      BRAF: `MAPK pathway kinase`,
+      EGFR: `Growth factor receptor tyrosine kinase`,
+      KRAS: `GTPase signal transducer`
+    };
+    let currentLab2Op = 'intersection';
+
+    function toggleGene(cohort, gene, btn) {
+      const list = cohort === 'A' ? appState.cohortA : appState.cohortB;
+      const idx = list.indexOf(gene);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        if (btn) btn.classList.remove('active');
+      } else {
+        list.push(gene);
+        if (btn) btn.classList.add('active');
+      }
+      renderLab2();
+      persistAppState();
+    }
+
+    function setLab2Op(op, btn) {
+      currentLab2Op = op;
+      const buttons = btn ? btn.parentElement.querySelectorAll('.btn') : [];
+      buttons.forEach(b => {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-ghost');
+      });
+      if (btn) {
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+      }
+      renderLab2();
+    }
+
+    function syncCohortButtons() {
+      const aBtns = document.querySelectorAll('#cohort-a-buttons .gene-chip-btn');
+      aBtns.forEach(b => {
+        const g = b.textContent.trim();
+        b.classList.toggle('active', appState.cohortA.includes(g));
+      });
+      const bBtns = document.querySelectorAll('#cohort-b-buttons .gene-chip-btn');
+      bBtns.forEach(b => {
+        const g = b.textContent.trim();
+        b.classList.toggle('active', appState.cohortB.includes(g));
+      });
+    }
+
+    function renderLab2() {
+      const codeEl = document.getElementById('lab2-code-output');
+      const titleEl = document.getElementById('lab2-code-title');
+      const chipEl = document.getElementById('lab2-count-chip');
+      if (!codeEl || !titleEl || !chipEl) return;
+
+      const setA = new Set(appState.cohortA);
+      const setB = new Set(appState.cohortB);
+      const strA = `{${Array.from(setA).map(g => `"${g}"`).join(', ')}}`;
+      const strB = `{${Array.from(setB).map(g => `"${g}"`).join(', ')}}`;
+
+      const inter = Array.from(setA).filter(g => setB.has(g));
+      const union = Array.from(new Set([...setA, ...setB]));
+      const diff = Array.from(setA).filter(g => !setB.has(g));
+
+      if (currentLab2Op === 'intersection') {
+        titleEl.textContent = `Python Set Intersection (&)`;
+        chipEl.textContent = `${inter.length} shared gene${inter.length === 1 ? '' : 's'}`;
+        codeEl.textContent =
+`cohort_a = ${strA || 'set()'}
+cohort_b = ${strB || 'set()'}
+
+shared = cohort_a & cohort_b
+print(shared)
+# Output -> ${inter.length ? `{${inter.map(g => `'${g}'`).join(', ')}}` : 'set()'}`;
+      } else if (currentLab2Op === 'union') {
+        titleEl.textContent = `Python Set Union (|)`;
+        chipEl.textContent = `${union.length} total unique genes`;
+        codeEl.textContent =
+`cohort_a = ${strA || 'set()'}
+cohort_b = ${strB || 'set()'}
+
+all_genes = cohort_a | cohort_b
+print(len(all_genes), all_genes)
+# Output -> ${union.length} ${union.length ? `{${union.map(g => `'${g}'`).join(', ')}}` : 'set()'}`;
+      } else if (currentLab2Op === 'diff') {
+        titleEl.textContent = `Python Set Difference (-)`;
+        chipEl.textContent = `${diff.length} unique to Cohort A`;
+        codeEl.textContent =
+`cohort_a = ${strA || 'set()'}
+cohort_b = ${strB || 'set()'}
+
+only_liver = cohort_a - cohort_b
+print(only_liver)
+# Output -> ${diff.length ? `{${diff.map(g => `'${g}'`).join(', ')}}` : 'set()'}`;
+      } else {
+        titleEl.textContent = `Python Dictionary Lookup (.get)`;
+        const sampleGene = inter[0] || union[0] || 'TP53';
+        chipEl.textContent = `Looking up ${sampleGene}`;
+        codeEl.textContent =
+`gene_roles = {
+    "TP53": "Tumor suppressor (cell cycle arrest)",
+    "CTNNB1": "Wnt signaling transcription factor",
+    "MYC": "Proto-oncogene (proliferation)",
+    "EGFR": "Growth factor receptor tyrosine kinase"
+}
+
+role = gene_roles.get("${sampleGene}", "Unknown pathway")
+print("${sampleGene} ->", role)
+# Output -> ${sampleGene} -> ${GENE_ROLES[sampleGene] || 'Unknown pathway'}`;
+      }
+    }
+
+    // =========================================================
+    // LAB 3: DNA GC CONTENT & TRANSCRIPTION
+    // =========================================================
+    function loadDnaPreset(seq) {
+      const inp = document.getElementById('dna-seq-input');
+      if (inp) {
+        inp.value = seq;
+        updateDnaLab();
+      }
+    }
+
+    function updateDnaLab() {
+      const inp = document.getElementById('dna-seq-input');
+      const codePre = document.getElementById('dna-code-pre');
+      const gcValEl = document.getElementById('gc-percent-val');
+      const rnaEl = document.getElementById('dna-rna-preview');
+      const chipEl = document.getElementById('gc-range-chip');
+      const cardEl = document.getElementById('dna-summary-card');
+      const dotEl = document.getElementById('gc-marker-dot');
+      if (!inp || !codePre || !gcValEl || !rnaEl || !chipEl || !cardEl || !dotEl) return;
+
+      const clean = inp.value.toUpperCase().replace(/[^ATGC]/g, '');
+      const len = clean.length;
+      const gCount = (clean.match(/G/g) || []).length;
+      const cCount = (clean.match(/C/g) || []).length;
+      const gcPct = len > 0 ? ((gCount + cCount) / len) * 100 : 0;
+      const mrna = clean.replace(/T/g, 'U');
+
+      gcValEl.textContent = `${gcPct.toFixed(1)}%`;
+      const previewRna = mrna.length > 36 ? `${mrna.slice(0, 36)}…` : (mrna || '(enter A, T, G, C bases)');
+      rnaEl.textContent = `mRNA: ${previewRna}`;
+
+      const cx = 10 + (gcPct / 100) * 280;
+      dotEl.setAttribute('cx', cx.toFixed(1));
+
+      if (len === 0) {
+        chipEl.textContent = `Waiting for DNA bases`;
+        chipEl.setAttribute('data-status', 'watch');
+        cardEl.setAttribute('data-status', 'watch');
+        dotEl.setAttribute('fill', 'var(--data-3)');
+      } else if (gcPct >= 40 && gcPct <= 60) {
+        chipEl.textContent = `Coding GC% in range (40–60%)`;
+        chipEl.setAttribute('data-status', 'ok');
+        cardEl.setAttribute('data-status', 'ok');
+        dotEl.setAttribute('fill', 'var(--tertiary)');
+      } else if (gcPct > 60) {
+        chipEl.textContent = `GC-rich (> 60%, CpG-like)`;
+        chipEl.setAttribute('data-status', 'watch');
+        cardEl.setAttribute('data-status', 'watch');
+        dotEl.setAttribute('fill', 'var(--data-3)');
+      } else {
+        chipEl.textContent = `AT-rich (< 40%, promoter-like)`;
+        chipEl.setAttribute('data-status', 'info');
+        cardEl.setAttribute('data-status', 'info');
+        dotEl.setAttribute('fill', 'var(--primary)');
+      }
+
+      const shownSeq = clean.length > 24 ? `${clean.slice(0, 24)}...` : clean;
+      codePre.textContent =
+`seq = "${shownSeq}".upper()
+total_bp = len(seq)          # -> ${len}
+gc_count = seq.count("G") + seq.count("C")  # -> ${gCount + cCount}
+gc_pct = round((gc_count / total_bp) * 100, 1) if total_bp else 0
+mrna = seq.replace("T", "U")
+
+print(f"GC: {gc_pct}% | Length: {total_bp} bp")
+# Output -> GC: ${gcPct.toFixed(1)}% | Length: ${len} bp`;
+    }
+
+    // =========================================================
+    // LAB 4: STEP-THROUGH COHORT LOOP SIMULATOR
+    // =========================================================
+    const PATIENTS = [
+      { id: 'PT_101', glucose: 88 },
+      { id: 'PT_102', glucose: 112 },
+      { id: 'PT_103', glucose: 142 },
+      { id: 'PT_104', glucose: 95 },
+      { id: 'PT_105', glucose: 128 }
+    ];
+    let loopStepIdx = 0;
+
+    function syncGlucoseFromSlider(val) {
+      const numEl = document.getElementById('glucose-thresh-num');
+      const lblEl = document.getElementById('glucose-thresh-label');
+      const num = parseInt(val, 10) || 126;
+      appState.glucoseCutoff = num;
+      if (numEl) numEl.value = num;
+      if (lblEl) lblEl.textContent = num;
+      renderLoopLab();
+      persistAppState();
+    }
+
+    function syncGlucoseFromNumber(val) {
+      const sliderEl = document.getElementById('glucose-thresh-slider');
+      const lblEl = document.getElementById('glucose-thresh-label');
+      let num = parseInt(val, 10);
+      if (Number.isNaN(num)) return;
+      num = Math.max(110, Math.min(150, num));
+      appState.glucoseCutoff = num;
+      if (sliderEl) sliderEl.value = num;
+      if (lblEl) lblEl.textContent = num;
+      renderLoopLab();
+      persistAppState();
+    }
+
+    function classifyGlucose(val, cutoff) {
+      if (val >= cutoff) return { label: `Alert (>= ${cutoff})`, status: 'alert', color: 'var(--error)' };
+      if (val >= 100) return { label: `Watch (100–${cutoff - 1})`, status: 'watch', color: 'var(--data-3)' };
+      return { label: `In range (< 100)`, status: 'ok', color: 'var(--tertiary)' };
+    }
+
+    function stepLoopPatient() {
+      if (loopStepIdx < PATIENTS.length) {
+        loopStepIdx += 1;
+      } else {
+        loopStepIdx = 1;
+      }
+      renderLoopLab();
+    }
+
+    function runAllLoopPatients() {
+      loopStepIdx = PATIENTS.length;
+      renderLoopLab();
+    }
+
+    function resetLoopLab() {
+      loopStepIdx = 0;
+      renderLoopLab();
+    }
+
+    function renderLoopLab() {
+      const cutoff = appState.glucoseCutoff;
+      const chipEl = document.getElementById('loop-step-chip');
+      const codePre = document.getElementById('loop-code-pre');
+      const tbody = document.getElementById('loop-table-body');
+      const svg = document.getElementById('glucose-svg');
+      if (!chipEl || !codePre || !tbody || !svg) return;
+
+      chipEl.textContent = loopStepIdx === 0
+        ? `Ready · 0 / ${PATIENTS.length} processed`
+        : `Processed ${loopStepIdx} / ${PATIENTS.length}`;
+
+      const current = loopStepIdx > 0 ? PATIENTS[loopStepIdx - 1] : null;
+      const currentRes = current ? classifyGlucose(current.glucose, cutoff) : null;
+
+      let activeBranch = '';
+      if (current) {
+        if (current.glucose >= cutoff) activeBranch = 'if';
+        else if (current.glucose >= 100) activeBranch = 'elif';
+        else activeBranch = 'else';
+      }
+
+      const lines = [
+        { text: `readings = [88, 112, 142, 95, 128]`, active: loopStepIdx === 0 },
+        { text: `for val in readings:`, active: loopStepIdx > 0 },
+        { text: `    if val >= ${cutoff}:`, active: activeBranch === 'if' },
+        { text: `        status = "Alert"`, active: activeBranch === 'if' },
+        { text: `    elif val >= 100:`, active: activeBranch === 'elif' },
+        { text: `        status = "Watch"`, active: activeBranch === 'elif' },
+        { text: `    else:`, active: activeBranch === 'else' },
+        { text: `        status = "In range"`, active: activeBranch === 'else' }
+      ];
+      codePre.innerHTML = lines.map(l =>
+        `<span class="code-line ${l.active ? 'is-active' : ''}">${l.text}</span>`
+      ).join('') + (current ? `\n<span class="com"># Active: val = ${current.glucose} -> "${currentRes.label}"</span>` : `\n<span class="com"># Click "Step Next Patient" to trace the loop</span>`);
+
+      tbody.innerHTML = PATIENTS.map((p, idx) => {
+        const processed = idx < loopStepIdx;
+        const isCurrent = idx === loopStepIdx - 1;
+        const cls = classifyGlucose(p.glucose, cutoff);
+        return `
+          <tr class="${isCurrent ? 'is-highlighted' : ''}">
+            <td style="font-family: var(--font-mono);">${p.id}</td>
+            <td>${p.glucose} mg/dL</td>
+            <td>${processed
+              ? `<span class="chip" data-status="${cls.status}">${cls.label}</span>`
+              : `<span style="color: var(--on-surface-variant);">Pending…</span>`
+            }</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Render SVG chart with Vitals target reference-range band (70 - 99 mg/dL)
+      const minVal = 50;
+      const maxVal = 170;
+      const plotLeft = 40;
+      const plotRight = 340;
+      const plotWidth = plotRight - plotLeft;
+      const yBottom = 135;
+      const yTop = 18;
+      const yScale = v => yBottom - ((v - minVal) / (maxVal - minVal)) * (yBottom - yTop);
+
+      const bandTop = yScale(99);
+      const bandBottom = yScale(70);
+      const cutoffY = yScale(cutoff);
+
+      let svgContent = `
+        <rect x="${plotLeft}" y="${bandTop.toFixed(1)}" width="${plotWidth}" height="${(bandBottom - bandTop).toFixed(1)}" class="range-band"></rect>
+        <line x1="${plotLeft}" y1="${yScale(100).toFixed(1)}" x2="${plotRight}" y2="${yScale(100).toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="${plotLeft}" y1="${yScale(150).toFixed(1)}" x2="${plotRight}" y2="${yScale(150).toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="${plotLeft}" y1="${cutoffY.toFixed(1)}" x2="${plotRight}" y2="${cutoffY.toFixed(1)}" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4,3"></line>
+        <text x="${plotRight - 4}" y="${(cutoffY - 4).toFixed(1)}" text-anchor="end" font-family="Figtree, sans-serif" font-size="10" font-weight="600" fill="var(--error)">Cutoff ${cutoff}</text>
+        <text x="6" y="${(bandTop + 12).toFixed(1)}" font-family="Figtree, sans-serif" font-size="10" fill="var(--secondary)">70–99</text>
+        <text x="6" y="${(yScale(150) + 4).toFixed(1)}" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">150</text>
+        <text x="6" y="${(yScale(60) + 4).toFixed(1)}" font-family="Figtree, sans-serif" font-size="10" fill="var(--on-surface-variant)">60</text>
+      `;
+
+      PATIENTS.forEach((p, idx) => {
+        const cx = plotLeft + 34 + idx * 58;
+        const cy = yScale(p.glucose);
+        const processed = idx < loopStepIdx;
+        const cls = classifyGlucose(p.glucose, cutoff);
+        const fill = processed ? cls.color : 'var(--data-context)';
+        const barH = yBottom - cy;
+        svgContent += `
+          <rect x="${cx - 12}" y="${cy.toFixed(1)}" width="24" height="${barH.toFixed(1)}" rx="3" fill="${fill}" fill-opacity="${processed ? '0.25' : '0.2'}"></rect>
+          <circle cx="${cx}" cy="${cy.toFixed(1)}" r="${idx === loopStepIdx - 1 ? 6 : 4.5}" fill="${fill}"></circle>
+          <text x="${cx}" y="154" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--on-surface)">${p.id}</text>
+        `;
+      });
+      svg.innerHTML = svgContent;
+    }
+
+    // =========================================================
+    // LAB 5: OBJECT BUILDER (CLASS)
+    // =========================================================
+    function updateObjectLab() {
+      const idEl = document.getElementById('obj-id');
+      const geneEl = document.getElementById('obj-gene');
+      const tpmEl = document.getElementById('obj-tpm');
+      const baseEl = document.getElementById('obj-baseline');
+      const tpmLbl = document.getElementById('obj-tpm-lbl');
+      const codePre = document.getElementById('obj-code-pre');
+      const fcVal = document.getElementById('obj-fc-val');
+      const descEl = document.getElementById('obj-desc');
+      const chipEl = document.getElementById('obj-status-chip');
+      const cardEl = document.getElementById('obj-card');
+      if (!idEl || !geneEl || !tpmEl || !baseEl || !tpmLbl || !codePre || !fcVal || !descEl || !chipEl || !cardEl) return;
+
+      const sid = (idEl.value || 'PT_042').replace(/"/g, '');
+      const gene = (geneEl.value || 'HER2').replace(/"/g, '');
+      const tpm = parseFloat(tpmEl.value) || 1;
+      const base = Math.max(0.5, parseFloat(baseEl.value) || 1);
+      tpmLbl.textContent = tpm.toFixed(1);
+
+      const log2fc = Math.log2(tpm / base);
+      let label = `Normal Baseline`;
+      let status = 'ok';
+      if (log2fc >= 1.5) {
+        label = `Elevated (>= 1.5 log2FC)`;
+        status = 'watch';
+      } else if (log2fc <= -1.5) {
+        label = `Downregulated (<= -1.5 log2FC)`;
+        status = 'alert';
+      }
+
+      chipEl.textContent = label;
+      chipEl.setAttribute('data-status', status);
+      cardEl.setAttribute('data-status', status);
+      fcVal.textContent = `log2FC = ${log2fc >= 0 ? '+' : ''}${log2fc.toFixed(2)}`;
+      descEl.textContent = `sample.classify() returns "${label}". Attributes sit inside self while methods compute transformations on demand.`;
+
+      codePre.textContent =
+`import math
+
+class PatientSample:
+    def __init__(self, sample_id, gene, tpm, baseline):
+        self.sample_id = sample_id
+        self.gene = gene
+        self.tpm = tpm
+        self.baseline = baseline
+
+    def log2_fold_change(self):
+        return round(math.log2(self.tpm / self.baseline), 2)
+
+    def classify(self):
+        fc = self.log2_fold_change()
+        if fc >= 1.5: return "Elevated"
+        elif fc <= -1.5: return "Downregulated"
+        return "Normal Baseline"
+
+sample = PatientSample("${sid}", "${gene}", ${tpm.toFixed(1)}, ${base.toFixed(1)})
+print(sample.log2_fold_change(), sample.classify())
+# Output -> ${log2fc.toFixed(2)} ${label.split(' (')[0]}`;
+    }
+
+    // =========================================================
+    // CHAPTER 7: BIOMEDICAL PACKAGES
+    // =========================================================
+    const PACKAGES = [
+      { name: `numpy`, cat: 'data', imp: `import numpy as np`, desc: `Fast multi-dimensional numeric arrays, matrix math, and vectorized log transformations.` },
+      { name: `pandas`, cat: 'data', imp: `import pandas as pd`, desc: `Spreadsheet-like DataFrames for patient metadata, clinical tables, and differential expression CSVs.` },
+      { name: `matplotlib / seaborn`, cat: 'data', imp: `import seaborn as sns`, desc: `Publication-grade volcano plots, survival curves, and clustered expression heatmaps.` },
+      { name: `biopython`, cat: 'bio', imp: `from Bio import SeqIO`, desc: `Parses FASTA, GenBank, and BLAST files; translates DNA sequences to amino acids.` },
+      { name: `scanpy`, cat: 'bio', imp: `import scanpy as sc`, desc: `Single-cell RNA-seq clustering, UMAP embeddings, and marker gene discovery via AnnData.` },
+      { name: `scikit-learn`, cat: 'ml', imp: `from sklearn.ensemble import RandomForestClassifier`, desc: `Consistent fit/predict API for biomarker classification, cross-validation, and PCA.` }
+    ];
+
+    function filterPackages(cat, btn) {
+      const grid = document.getElementById('package-grid');
+      if (!grid) return;
+      if (btn) {
+        btn.parentElement.querySelectorAll('.btn').forEach(b => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-ghost');
+        });
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+      }
+      const items = cat === 'all' ? PACKAGES : PACKAGES.filter(p => p.cat === cat);
+      grid.innerHTML = items.map(p => `
+        <div class="status-card" data-status="info">
+          <div class="figure-label">${p.cat.toUpperCase()} STACK</div>
+          <h4 class="chapter-title" style="margin-top: var(--space-xs);">${p.name}</h4>
+          <p class="figure-caption" style="margin-bottom: var(--space-sm);">${p.desc}</p>
+          <div class="mono-inline" style="display: inline-block;">${p.imp}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // CHAPTER 8: ENVIRONMENTS
+    // =========================================================
+    function setEnvTool(tool, btn) {
+      const pre = document.getElementById('env-code-pre');
+      const hdr = document.getElementById('env-header-lbl');
+      if (!pre || !hdr) return;
+      if (btn) {
+        btn.parentElement.querySelectorAll('.btn').forEach(b => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-ghost');
+        });
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+      }
+      if (tool === 'conda') {
+        hdr.textContent = `Recommended for Genomics (Python + CLI Tools)`;
+        pre.textContent =
+`# 1. Create an isolated environment with pinned Python
+conda create -n rnaseq_env python=3.11 pandas biopython snakemake -c conda-forge -c bioconda
+
+# 2. Activate before running any scripts
+conda activate rnaseq_env
+
+# 3. Export exact versions for paper reproducibility
+conda env export --from-history > environment.yml`;
+      } else {
+        hdr.textContent = `Lightweight Pure-Python Environment (venv + pip)`;
+        pre.textContent =
+`# 1. Create a local .venv folder inside your project
+python -m venv .venv
+
+# 2. Activate (macOS/Linux vs Windows PowerShell)
+source .venv/bin/activate      # macOS / Linux
+.venv\\Scripts\\Activate.ps1    # Windows
+
+# 3. Install & freeze packages
+pip install pandas numpy scikit-learn
+pip freeze > requirements.txt`;
+      }
+    }
+
+    // =========================================================
+    // CHAPTER 9: SNAKEMAKE DAG EXPLORER
+    // =========================================================
+    let activeSnakeSample = 'PT_01';
+    let activeSnakeRule = 'align_reads';
+
+    const SNAKE_RULES = [
+      { id: 'raw_qc', label: 'fastqc', x: 20, desc: 'Quality check raw FASTQ' },
+      { id: 'trim_reads', label: 'trim_galore', x: 165, desc: 'Remove adapters' },
+      { id: 'align_reads', label: 'star_align', x: 310, desc: 'Map to hg38 genome' },
+      { id: 'count_genes', label: 'featureCounts', x: 455, desc: 'Quantify gene counts' },
+      { id: 'de_report', label: 'deseq2_report', x: 600, desc: 'Aggregate cohort' }
+    ];
+
+    function setSnakeSample(sample, btn) {
+      activeSnakeSample = sample;
+      const chip = document.getElementById('snake-sample-chip');
+      if (chip) chip.textContent = `Active wildcard: sample = "${sample}"`;
+      if (btn) {
+        btn.parentElement.querySelectorAll('.btn').forEach(b => {
+          b.classList.remove('btn-primary');
+          b.classList.add('btn-ghost');
+        });
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('btn-primary');
+      }
+      renderSnakemake();
+    }
+
+    function selectSnakeRule(ruleId) {
+      activeSnakeRule = ruleId;
+      renderSnakemake();
+    }
+
+    function renderSnakemake() {
+      const svg = document.getElementById('snakemake-svg');
+      const titleEl = document.getElementById('snake-rule-title');
+      const preEl = document.getElementById('snake-code-pre');
+      if (!svg || !titleEl || !preEl) return;
+
+      let svgHtml = '';
+      SNAKE_RULES.forEach((node, i) => {
+        const isSelected = node.id === activeSnakeRule;
+        if (i < SNAKE_RULES.length - 1) {
+          const x1 = node.x + 122;
+          const x2 = SNAKE_RULES[i + 1].x;
+          svgHtml += `<line x1="${x1}" y1="62" x2="${x2}" y2="62" stroke="var(--outline)" stroke-width="2"></line>`;
+          svgHtml += `<polygon points="${x2 - 6},57 ${x2},62 ${x2 - 6},67" fill="var(--outline)"></polygon>`;
+        }
+        svgHtml += `
+          <g class="dag-node" onclick="selectSnakeRule('${node.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSnakeRule('${node.id}');}" role="button" tabindex="0" aria-label="Select rule ${node.label}">
+            <rect x="${node.x}" y="26" width="122" height="72" rx="8"
+              fill="${isSelected ? 'var(--primary-container)' : 'var(--background)'}"
+              stroke="${isSelected ? 'var(--primary)' : 'var(--outline-variant)'}"
+              stroke-width="${isSelected ? '2.5' : '1.5'}"></rect>
+            <text x="${node.x + 61}" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="${isSelected ? 'var(--on-primary-container)' : 'var(--on-surface)'}">${node.label}</text>
+            <text x="${node.x + 61}" y="72" text-anchor="middle" font-family="Figtree, sans-serif" font-size="10.5" fill="var(--on-surface-variant)">${node.desc}</text>
+            <text x="${node.x + 61}" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--secondary)">${node.id === 'de_report' ? 'all samples' : activeSnakeSample}</text>
+          </g>
+        `;
+      });
+      svg.innerHTML = svgHtml;
+
+      const s = activeSnakeSample;
+      const snippets = {
+        raw_qc: {
+          title: `Rule: raw_qc (resolved for ${s})`,
+          code:
+`rule raw_qc:
+    input:  "data/raw/${s}.fastq.gz"
+    output: "qc/${s}_fastqc.html"
+    shell:  "fastqc {input} -o qc/"`
+        },
+        trim_reads: {
+          title: `Rule: trim_reads (resolved for ${s})`,
+          code:
+`rule trim_reads:
+    input:  "data/raw/${s}.fastq.gz"
+    output: "data/trimmed/${s}_trimmed.fq.gz"
+    threads: 4
+    shell:  "trim_galore --cores {threads} -o data/trimmed/ {input}"`
+        },
+        align_reads: {
+          title: `Rule: align_reads (resolved for ${s})`,
+          code:
+`rule align_reads:
+    input:  fq="data/trimmed/${s}_trimmed.fq.gz", index="ref/hg38_star"
+    output: "bam/${s}.sorted.bam"
+    threads: 8
+    shell:  "STAR --runThreadN {threads} --genomeDir {input.index} --readFilesIn {input.fq} ..."`
+        },
+        count_genes: {
+          title: `Rule: count_genes (resolved for ${s})`,
+          code:
+`rule count_genes:
+    input:  bam="bam/${s}.sorted.bam", gtf="ref/gencode.gtf"
+    output: "counts/${s}.counts.txt"
+    shell:  "featureCounts -a {input.gtf} -o {output} {input.bam}"`
+        },
+        de_report: {
+          title: `Rule: de_report (fan-in across cohort)`,
+          code:
+`SAMPLES = ["PT_01", "PT_02", "CTRL_01"]
+
+rule de_report:
+    input:  expand("counts/{sample}.counts.txt", sample=SAMPLES)
+    output: "results/cohort_differential_expression.csv"
+    script: "scripts/run_deseq2.py"`
+        }
+      };
+      const cur = snippets[activeSnakeRule] || snippets.align_reads;
+      titleEl.textContent = cur.title;
+      preEl.textContent = cur.code;
+    }
+
+    // =========================================================
+    // LAB 7: PYTHON AI AGENT LOOP SIMULATOR
+    // =========================================================
+    let agentStage = 0;
+
+    function resetAgentSim() {
+      agentStage = 0;
+      renderAgentSim();
+    }
+
+    function advanceAgentStep() {
+      agentStage = (agentStage + 1) % 4;
+      renderAgentSim();
+    }
+
+    function renderAgentSim() {
+      const selectEl = document.getElementById('agent-task-select');
+      const chipEl = document.getElementById('agent-stage-chip');
+      const titleEl = document.getElementById('agent-code-title');
+      const preEl = document.getElementById('agent-code-pre');
+      if (!selectEl || !chipEl || !titleEl || !preEl) return;
+
+      const task = selectEl.value;
+      chipEl.textContent = `Stage ${agentStage + 1} of 4`;
+
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById(`agent-card-${i}`);
+        if (!card) continue;
+        card.classList.remove('active', 'done');
+        if (i < agentStage) card.classList.add('done');
+        else if (i === agentStage) card.classList.add('active');
+      }
+
+      const stages = task === 'her2' ? [
+        {
+          title: `Stage 1: User Query Packed in list[dict]`,
+          code:
+`messages = [
+    {"role": "system", "content": "You are a biomedical data assistant. Always use tools for lab values."},
+    {"role": "user", "content": "Check HER2 expression in PT_042 and classify risk."}
+]`
+        },
+        {
+          title: `Stage 2: Agent Chooses a Registered def Tool`,
+          code:
+`# Model returns a structured tool-call dict instead of guessing numbers
+tool_call = {
+    "tool_name": "analyze_sample",
+    "arguments": {"sample_id": "PT_042", "gene": "HER2"}
+}`
+        },
+        {
+          title: `Stage 3: Deterministic Python Tool Runs`,
+          code:
+`def analyze_sample(sample_id: str, gene: str) -> dict:
+    tpm = db_lookup(sample_id, gene)       # -> 64.0 TPM
+    fc = round(math.log2(tpm / 8.0), 2)    # -> +3.00 log2FC
+    return {"sample_id": sample_id, "gene": gene, "log2fc": fc, "flag": "Elevated"}
+
+tool_result = analyze_sample(**tool_call["arguments"])`
+        },
+        {
+          title: `Stage 4: Grounded Summary Verified by Python`,
+          code:
+`# Final response combines verified tool output with clinical context
+summary = (
+    f"Sample {tool_result['sample_id']} shows {tool_result['gene']} "
+    f"log2FC = +{tool_result['log2fc']} ({tool_result['flag']} vs 8.0 TPM baseline)."
+)`
+        }
+      ] : [
+        {
+          title: `Stage 1: Sequence Query Packed in list[dict]`,
+          code:
+`messages = [
+    {"role": "system", "content": "Never compute GC% mentally; call sequence tools."},
+    {"role": "user", "content": "Compute GC% of ATGGCCATTGTA and transcribe to mRNA."}
+]`
+        },
+        {
+          title: `Stage 2: Agent Plans Tool Invocation`,
+          code:
+`tool_call = {
+    "tool_name": "summarize_dna",
+    "arguments": {"seq": "ATGGCCATTGTA"}
+}`
+        },
+        {
+          title: `Stage 3: Python String Methods Execute`,
+          code:
+`def summarize_dna(seq: str) -> dict:
+    s = seq.upper()
+    gc = round(((s.count("G") + s.count("C")) / len(s)) * 100, 1)
+    return {"gc_pct": gc, "mrna": s.replace("T", "U")}
+
+tool_result = summarize_dna(**tool_call["arguments"])
+# -> {"gc_pct": 41.7, "mrna": "AUGGCCAUUGUA"}`
+        },
+        {
+          title: `Stage 4: Grounded Output Returned`,
+          code:
+`summary = (
+    f"Sequence GC content is {tool_result['gc_pct']}% "
+    f"and transcribed mRNA is {tool_result['mrna']}."
+)`
+        }
+      ];
+
+      const cur = stages[agentStage];
+      titleEl.textContent = cur.title;
+      preEl.textContent = cur.code;
+    }
+
+    // =========================================================
+    // CHAPTER 11: PRACTICE CHECKPOINTS
+    // =========================================================
+    const QUIZZES = [
+      {
+        id: 'q1',
+        topic: `Elements & Types`,
+        question: `You read "12.5" from a lab CSV file. What happens if you run val + 2.0 before calling float(val)?`,
+        options: [
+          `Python returns 14.5 automatically`,
+          `Python raises a TypeError because you cannot add a str and a float`,
+          `Python converts 2.0 into "12.52.0"`
+        ],
+        correct: 1,
+        feedback: `Correct! Python refuses to silently mix strings and numbers—use float(val) first.`
+      },
+      {
+        id: 'q2',
+        topic: `Data Structures`,
+        question: `Which Python structure removes duplicate gene symbols automatically and finds shared genes between two cohorts with &?`,
+        options: [
+          `tuple`,
+          `set`,
+          `list`
+        ],
+        correct: 1,
+        feedback: `Spot on! Sets keep unique items and support fast mathematical overlap (&) and difference (-).`
+      },
+      {
+        id: 'q3',
+        topic: `Conditionals`,
+        question: `Why must if glucose >= 126 come BEFORE elif glucose >= 100 in a triage chain?`,
+        options: [
+          `Because >= 100 would also match 142 and stop before reaching the Diabetes branch`,
+          `Because elif cannot evaluate numbers above 120`,
+          `Because Python reads if/elif statements from bottom to top`
+        ],
+        correct: 0,
+        feedback: `Exactly! Python exits an if/elif chain on the very first True condition.`
+      },
+      {
+        id: 'q4',
+        topic: `Functions (def)`,
+        question: `A function uses print(result) at the end instead of return result. What gets stored in x = my_func()?`,
+        options: [
+          `The computed number`,
+          `None`,
+          `A string copy of the number`
+        ],
+        correct: 1,
+        feedback: `Right! print() only writes to the screen; without return, Python returns None.`
+      },
+      {
+        id: 'q5',
+        topic: `Classes & Models`,
+        question: `In a scikit-learn or custom PatientSample class, what does self represent inside a method?`,
+        options: [
+          `The specific object instance currently calling the method`,
+          `The entire Python standard library`,
+          `A global variable shared by all files`
+        ],
+        correct: 0,
+        feedback: `Correct! self lets each PatientSample object keep its own sample_id, TPM, and baseline.`
+      },
+      {
+        id: 'q6',
+        topic: `Snakemake & AI Agents`,
+        question: `Why does a biomedical AI agent call Python def tools instead of computing fold-changes from memory?`,
+        options: [
+          `To make the prompt longer`,
+          `Because deterministic Python functions eliminate arithmetic hallucinations`,
+          `Because AI models cannot read dictionaries`
+        ],
+        correct: 1,
+        feedback: `Exactly! Deterministic Python tools ground the AI agent in reproducible lab math and real databases.`
+      }
+    ];
+
+    function answerQuiz(qId, optIdx) {
+      const q = QUIZZES.find(item => item.id === qId);
+      if (!q) return;
+      appState.completedQuizzes[qId] = { selected: optIdx, correct: optIdx === q.correct };
+      renderQuizzes();
+      updateProgressUI();
+      persistAppState();
+    }
+
+    function renderQuizzes() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      container.innerHTML = QUIZZES.map((q, idx) => {
+        const saved = appState.completedQuizzes[q.id];
+        const statusAttr = saved ? (saved.correct ? 'ok' : 'alert') : 'info';
+        return `
+          <div class="quiz-card" style="border-left-color: var(--${statusAttr === 'ok' ? 'tertiary' : statusAttr === 'alert' ? 'error' : 'primary'});">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+              <span class="figure-label">Checkpoint ${idx + 1} · ${q.topic}</span>
+              ${saved ? `<span class="chip" data-status="${statusAttr}">${saved.correct ? 'Solved' : 'Try again'}</span>` : ''}
+            </div>
+            <p style="font-weight: 700; margin-bottom: var(--space-xs);">${q.question}</p>
+            <div class="quiz-options">
+              ${q.options.map((opt, oIdx) => {
+                let cls = 'quiz-opt';
+                if (saved && saved.selected === oIdx) {
+                  cls += oIdx === q.correct ? ' correct' : ' incorrect';
+                }
+                return `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', ${oIdx})"><span>${opt}</span></button>`;
+              }).join('')}
+            </div>
+            <div class="quiz-feedback ${saved ? 'visible' : ''}">
+              ${saved ? (saved.correct ? q.feedback : `Not quite—think about how Python executes that step and try another option.`) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateProgressUI() {
+      const solvedCount = QUIZZES.filter(q => appState.completedQuizzes[q.id] && appState.completedQuizzes[q.id].correct).length;
+      const pct = Math.round((solvedCount / TOTAL_QUIZZES) * 100);
+      const textEl = document.getElementById('progress-text');
+      const fillEl = document.getElementById('progress-fill');
+      const roleEl = document.getElementById('progress-bar-role');
+      if (textEl) textEl.textContent = `${solvedCount} of ${TOTAL_QUIZZES} completed (${pct}%)`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (roleEl) roleEl.setAttribute('aria-valuenow', String(solvedCount));
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to confirm reset';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset Progress';
+      appState.completedQuizzes = {};
+      renderQuizzes();
+      updateProgressUI();
+      persistAppState();
+    }
+
+    function exportStudyNotes() {
+      const solvedCount = QUIZZES.filter(q => appState.completedQuizzes[q.id] && appState.completedQuizzes[q.id].correct).length;
+      const content =
+`PYTHON BIOMED GUIDE — QUICK STUDY SHEET
+Checkpoints Solved: ${solvedCount} / ${TOTAL_QUIZZES}
+
+1. ELEMENTS: str ("ATGC"), int (4200), float (98.6), bool (True/False)
+   Tip: Cast CSV strings with float(val) before math.
+2. STRUCTURES:
+   - list: ["TP53", "BRCA1"] (ordered, mutable)
+   - tuple: ("chr17", 43044295, 43125483) (ordered, locked)
+   - dict: {"AUG": "Met"} (fast key-value lookup)
+   - set: {"TP53", "MYC"} (unique items, & overlap, - difference)
+3. OPERATIONS:
+   - GC% = round((seq.count("G") + seq.count("C")) / len(seq) * 100, 1)
+   - mRNA = seq.upper().replace("T", "U")
+4. CONTROL FLOW:
+   - for sample in cohort: check strictest if/elif/else condition first.
+5. FUNCTIONS & CLASSES:
+   - Use return (not print) inside def so pipelines receive values.
+   - class bundles attributes (self.tpm) + methods (self.classify()).
+6. ENVIRONMENTS & SNAKEMAKE:
+   - Isolate projects with conda/venv; scale cohorts with Snakemake {sample} wildcards.
+7. AI AGENTS:
+   - Combine list[dict] messages + deterministic def tools + verification loops.
+`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'python-biomed-study-sheet.txt'
+        });
+      }
+    }
+
+    // =========================================================
+    // SCROLL REVEAL & INIT
+    // =========================================================
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('in-view'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => observer.observe(el));
+    }
+
+    async function initApp() {
+      await loadSavedState();
+
+      // Sync loaded state to controls
+      const sliderEl = document.getElementById('glucose-thresh-slider');
+      const numEl = document.getElementById('glucose-thresh-num');
+      const lblEl = document.getElementById('glucose-thresh-label');
+      if (sliderEl) sliderEl.value = appState.glucoseCutoff;
+      if (numEl) numEl.value = appState.glucoseCutoff;
+      if (lblEl) lblEl.textContent = appState.glucoseCutoff;
+
+      syncCohortButtons();
+      evaluateLab1();
+      renderLab2();
+      updateDnaLab();
+      renderLoopLab();
+      updateObjectLab();
+      filterPackages('all', null);
+      setEnvTool('conda', null);
+      renderSnakemake();
+      renderAgentSim();
+      renderQuizzes();
+      updateProgressUI();
+      initReveals();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
